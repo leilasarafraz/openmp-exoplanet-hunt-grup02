@@ -21,15 +21,15 @@
 
 **Tablo 1. Ölçüm ortamı**
 
-| Alan | Değer |
+|| Alan | Değer |
 |---|---|
-| Sunucu / işlemci modeli | |
-| Fiziksel çekirdek / mantıksal işlemci / NUMA düğümü | |
-| Çekirdek türleri (ör. P/E) ve frekans | |
-| Derleyiciler ve sürümleri | |
-| Derleme bayrakları | |
-| `OMP_PLACES` / `OMP_PROC_BIND` | |
-| Tekrar sayısı / raporlanan istatistik | |
+| Sunucu / işlemci modeli | 12th Gen Intel(R) Core(TM) i7-12700H (Yerel WSL2 / Ubuntu Linux) |
+| Fiziksel çekirdek / mantıksal işlemci / NUMA düğümü | 10 çekirdek / 20 mantıksal işlemci / 1 NUMA düğümü (node0: 0-19) |
+| Çekirdek türleri (ör. P/E) ve frekans | Hibrit Mimari (P-core + E-core, 2.30 GHz taban) |
+| Derleyiciler ve sürümleri | `gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0` |
+| Derleme bayrakları | `-O3 -fopenmp -march=native` |
+| `OMP_PLACES` / `OMP_PROC_BIND` | `cores` / `close` (topoloji karşılaştırmasında `threads` / `spread` test edildi) |
+| Tekrar sayısı / raporlanan istatistik | Her ölçüm için en az 3 tekrar; ortanca (medyan) veya en iyi süre |
 
 ## 4. Süre ve hızlanma
 

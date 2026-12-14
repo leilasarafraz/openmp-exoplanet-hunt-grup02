@@ -4,10 +4,10 @@
 
 | Alan | Değer |
 |---|---|
-| Grup | NN |
+| Grup | 02 |
 | Sözcü öğrenci no | 23\*\*\*490 biçiminde |
-| Depo | https://github.com/kullanici/openmp-exoplanet-hunt-grupNN |
-| Gerçek veri | Sektör 61, `grupNN.lcb` |
+| Depo | https://github.com/leilasarafraz/openmp-exoplanet-hunt-grup02.git |
+| Gerçek veri | Sektör 61, `grup02.lcb` |
 
 ## 1. Özet
 
@@ -102,9 +102,9 @@
 
 | Alan | Sentetik prova | Gerçek sektör |
 |---|---|---|
-| Grup / sektör | | |
-| Dilimdeki TIC sayısı / indirilen / atlanan | | — |
-| Toplam nokta sayısı | | |
+| Grup / sektör | Grup 02 (Sentetik) | Grup 02 / Sektör 61 |
+| Dilimdeki TIC sayısı / indirilen / atlanan |100 / 100 / 0 | - |
+| Toplam nokta sayısı | 1.341.795 | |
 | Süre (s), p = P_fiz | | |
 | Güçlü aday sayısı | | |
 | Bilinen TOI geri bulma (bulunan / dilimdeki) | | |
@@ -129,9 +129,9 @@
 
 | Öğrenci (ad, no: ilk 2 ve son 3 hane, ör. 23\*\*\*490) | Üstlendiği adımlar (Z/İ) | Ortak işe katkısı (indirme, prova, inceleme) |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+|Leila SARAFARAZ GHARAMALEKİ, 22\*\*\*781 | Z\İ adımları| `bls_paralel.c` ve `Makefile` paralelleştirme geliştirme ve doğrulama testleri|
+|Semiha BAKAN, 22\*\*\*689 | Z/İ adımları | Sunucu donanım analizi, seri/paralel performans ölçümleri ve gerçek veri indirme |
+|Emine Merve GÜLER, 22\*\*\*401 | Z/İ adımları | Sentetik veri üretimi (`G1–G3`, `D-dogrulama`, `prova_grup02`), seri referans çıktıları |
 
 ## 9. Hazır kod ve yapay zekâ beyanı
 

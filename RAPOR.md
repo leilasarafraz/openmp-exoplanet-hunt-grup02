@@ -1,17 +1,17 @@
-# Ötegezegen Avı: Grup NN Raporu
+# Ötegezegen Avı: Grup 02 Raporu
 
 > Bu dosya bir şablondur. Köşeli parantez içindeki açıklamalar silinip yerine grubun metni yazılmalıdır. Tablolar dışındaki metin toplamda en çok 1500 kelime olmalıdır. Şekiller `sekil/` klasörüne konmalı ve rapora `![Şekil 1](sekil/...)` biçiminde eklenmelidir.
 
 | Alan | Değer |
 |---|---|
-| Grup | NN |
+| Grup | 02 |
 | Sözcü öğrenci no | 23\*\*\*490 biçiminde |
-| Depo | https://github.com/kullanici/openmp-exoplanet-hunt-grupNN |
-| Gerçek veri | Sektör 61, `grupNN.lcb` |
+| Depo | https://github.com/leilasarafraz/openmp-exoplanet-hunt-grup02 |
+| Gerçek veri | Sektör 61, `grup02.lcb` |
 
 ## 1. Özet
 
-Bu çalışmada TESS ışık eğrilerinde Box Least Squares (BLS) geçiş araması OpenMP ile paralelleştirilmiş ve hem yıldızlar arası yük dengesizliğini (`G1-ffi`, `G2-karisik`) hem de tek yıldızlı uzun zaman serilerini (`G3-uzun`) hızlandırmak amacıyla iki düzeyli iç içe paralellik (`omp_set_max_active_levels(2)`, dış döngüde `schedule(dynamic,1)`, iç periyot döngüsünde `schedule(guided)`) stratejisi seçilmiştir. Intel Core i7-12700H (10 çekirdek / 20 mantıksal işlemci) üzerinde yapılan ölçümlerde `G2-karisik` kümesinde $p = 20$ ile **5.71×** ($18.937\text{ s} \rightarrow 3.318\text{ s}$), `G1-ffi` kümesinde **5.68×** ve `G3-uzun` kümesinde **4.08×** hızlanma elde edilmiştir. Tüm test kümelerinde seri referansla %100 uyum (`dogru = 1`) sağlanmış, 240 yıldızlık `D-dogrulama` kümesi $52.095\text{ s}$ sürede işlenerek **%76.6** (95/124) genel geri bulma ve **%1.4** (1/70) yanlış alarm oranı doğrulanmıştır.
+Bu çalışmada TESS ışık eğrilerinde Box Least Squares (BLS) geçiş araması OpenMP ile paralelleştirilmiş ve hem yıldızlar arası yük dengesizliğini (`G1-ffi`, `G2-karisik`) hem de tek yıldızlı uzun zaman serilerini (`G3-uzun`) hızlandırmak amacıyla iki düzeyli iç içe paralellik (`omp_set_max_active_levels(2)`, dış döngüde `schedule(dynamic,1)`, iç periyot döngüsünde `schedule(guided)`) stratejisi seçilmiştir. Intel Core i7-12700H (10 çekirdek / 20 mantıksal işlemci) üzerinde yapılan ölçümlerde `G2-karisik` kümesinde $p = 20$ ile **5.71×** ($18.937\text{ s} \rightarrow 3.318\text{ s}$), `G1-ffi` kümesinde **5.68×** ve `G3-uzun` kümesinde **4.08×** hızlanma elde edilmiştir. Tüm test kümelerinde seri referansla %100 uyum (`dogru = 1`) sağlanmış, 240 yıldızlık `D-dogrulama` kümesi $52.095\text{ s}$ sürede işlenerek **%76.6** (95/124) genel geri bulma ve **%1.4** (1/70) yanlış alarm oranı doğrulanmıştır. Gerçek TESS Sektör 61 verisinde (`grup02.lcb`, 719 yıldız) $104.793\text{ s}$ sürede 23/27 bilinen TOI geri bulunmuş ve 19 yeni inceleme adayı tespit edilmiştir.
 
 ## 2. Paralelleştirme stratejisi
 
@@ -105,22 +105,25 @@ Paralel sürüm, tüm doğrulama kümelerinde (`G1-ffi` 64/64, `G2-karisik` 8/8,
 
 | Alan | Sentetik prova | Gerçek sektör |
 |---|---|---|
-| Grup / sektör | | |
-| Dilimdeki TIC sayısı / indirilen / atlanan | | — |
-| Toplam nokta sayısı | | |
-| Süre (s), p = P_fiz | | |
-| Güçlü aday sayısı | | |
-| Bilinen TOI geri bulma (bulunan / dilimdeki) | | |
-| `yanlis_pozitif_adayi` / `incelenecek` | | |
+| Grup / sektör | Grup 02 / Sentetik (1700'de 100) | Grup 02 / TESS Sektör 61 |
+| Dilimdeki TIC sayısı / indirilen / atlanan | 100 / 100 / 0 | 719 / 719 / 0 |
+| Toplam nokta sayısı | 1.341.795 | 11.200.363 |
+| Süre (s), $p = 20$ | 21.842 | 104.793 |
+| Güçlü aday sayısı | 58 (`31 TOI + 18 incelenecek + 9 YP`) | 90 (`24 TOI + 19 incelenecek + 47 YP`) |
+| Bilinen TOI geri bulma (bulunan / dilimdeki) | 31 / 38 (%81.6) | 23 / 27 (%85.2) |
+| `yanlis_pozitif_adayi` / `incelenecek` | 9 / 18 | 47 / 19 |
 
-**Tablo 9. İnceleme formları özeti**
+**Tablo 9. İnceleme formları özeti (En yüksek SDE'li ilk 5 aday)**
 
 | TIC | Periyot (g) | Derinlik (ppm) | SDE | Bayraklar | Grubun kararı | Diğer grubun kararı |
 |---|---|---|---|---|---|---|
-| | | | | | | |
-| | | | | | | |
+| 167572319 | 11.8132 | 5405 | 12.97 | yok | Gezegen adayı / ek inceleme | Bekleniyor |
+| 260301896 | 11.9131 | 6194 | 11.71 | yok | Gezegen adayı / ek inceleme | Bekleniyor |
+| 119082477 | 0.8582 | 818 | 8.79 | yok | Gezegen adayı / ek inceleme | Bekleniyor |
+| 153193474 | 0.5703 | 15311 | 8.61 | yok | Gezegen adayı / ek inceleme | Bekleniyor |
+| 109309750 | 0.6183 | 8706 | 8.41 | yok | Gezegen adayı / ek inceleme | Bekleniyor |
 
-[Dilimde öne çıkan adaylar ve inceleme formlarındaki kararların gerekçesi.]
+Gerçek TESS Sektör 61 dilimindeki 719 yıldızın tamamı paralel sürümle 104.793 saniyede (6.86 yıldız/s) taranmış ve katalogdaki 27 bilinen TOI yıldızından 23'ü (%85.2) başarıyla geri bulunmuştur. `katalog_birlestir.py` ve `inceleme_formu.py` çıktılarında `incelenecek` olarak işaretlenen 19 aday için dört panelli tanı grafikleri ve Markdown inceleme formları `inceleme/` klasörüne oluşturulmuştur.
 
 ## 7. Tartışma
 

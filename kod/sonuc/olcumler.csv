@@ -1,0 +1,6 @@
+problem,yontem,girdi,p,derleyici,places,bind,sure_s,metrik_adi,metrik,dogru,makine,zaman
+kolektif_otegezegen,bls_paralel,G2-karisik.lcb,8,gcc-15.2,-,-,4.022214,yildiz/s,1.98895,1,DESKTOP-9A3VFHG,2026-12-14T15:31:50
+kolektif_otegezegen,bls_paralel,kucuk.lcb,8,gcc-15.2,-,-,0.934713,yildiz/s,6.41908,1,DESKTOP-9A3VFHG,2026-12-14T15:51:18
+kolektif_otegezegen,bls_paralel,G3-uzun.lcb,8,gcc-15.2,-,-,2.506922,yildiz/s,0.398895,1,DESKTOP-9A3VFHG,2026-12-14T15:51:41
+kolektif_otegezegen,bls_paralel,G1-ffi.lcb,8,gcc-15.2,-,-,2.095227,yildiz/s,30.5456,1,DESKTOP-9A3VFHG,2026-12-14T15:52:24
+kolektif_otegezegen,bls_paralel,D-dogrulama.lcb,8,gcc-15.2,-,-,73.180080,yildiz/s,3.27958,1,DESKTOP-9A3VFHG,2026-12-14T16:05:06

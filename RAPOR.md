@@ -127,7 +127,9 @@ Gerçek TESS Sektör 61 dilimindeki 719 yıldızın tamamı paralel sürümle 10
 
 ## 7. Tartışma
 
-[Karşılaşılan sorunlar, beklenmeyen sonuçlar ve daha fazla zaman olsaydı denenecekler.]
+- **Karşılaşılan sorunlar ve donanım etkileri:** Intel Core i7-12700H hibrit (P-core + E-core) mimarisinde `OMP_PLACES=threads` ve `OMP_PROC_BIND=spread` kullanıldığında iş parçacıklarının düşük frekanslı E-çekirdeklere dağılması bariyer senkronizasyon süresini uzatarak özellikle `G2-karisik` ve `G3-uzun` kümelerinde çalışma süresini 3–4 kat artırmıştır. `OMP_PLACES=cores` ve `OMP_PROC_BIND=close` ayarlarıyla iş parçacıkları yüksek performanslı çekirdeklerde tutularak bu darboğaz giderilmiştir.
+- **Beklenmeyen sonuçlar:** `G1-ffi` ve `G2-karisik` kümelerinde $p = 2$ düzeyinde bellek önbellek yerelliği ve frekans yükseltme etkisiyle süper-doğrusal ($E > 1.0$) hızlanma gözlenirken, $p = 16	ext{–}20$ bandında bellek bant genişliği ve E-çekirdek sınırı nedeniyle hızlanma doygunluğa ulaşmıştır. Tek yıldızlı `G3-uzun` kümesinde ise seri kalan kayan medyan (`detrend`) adımı Amdahl yasası gereği maksimum hızlanmayı $4.08	imes$ ile sınırlandırmıştır.
+- **Daha fazla zaman olsaydı denenecekler:** `detrend` fonksiyonundaki kayan medyan döngüsünün OpenMP ile paralelleştirilmesi (İ4), uzun ışık eğrilerinde ön-binleme (`--onbin 10`, İ3) ile geri bulma/hız ödünleşiminin incelenmesi ve katlama döngüsünün `#pragma omp simd` (İ1) ile vektörleştirilmesi sonraki iyileştirme adımları olarak değerlendirilmektedir.
 
 ## 8. Görev dağılımı
 
@@ -135,10 +137,11 @@ Gerçek TESS Sektör 61 dilimindeki 719 yıldızın tamamı paralel sürümle 10
 
 | Öğrenci (ad, no: ilk 2 ve son 3 hane, ör. 23\*\*\*490) | Üstlendiği adımlar (Z/İ) | Ortak işe katkısı (indirme, prova, inceleme) |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+| Semiha Bakan, 22\*\*\*689 | Z1–Z4 entegrasyonu, İ5 donanım topolojisi ve ölçeklenme analizleri | Ölçüm betikleri (`olcumler.csv`), `D-dogrulama`, sınıf provası, gerçek veri (`grup02.lcb`) koşumu, inceleme formları ve rapor tabloları |
+| Leila Sarafraz, 22\*\*\*781 | Z1 (dış döngü), Z2 (iç döngü ve tamponlar), Z3 (`declare reduction`), Z4 (iç içe paralellik) | `kod/bls_paralel.c` geliştirme, doğrulama testleri (`--ref`), depo yönetimi |
+| Merve, 22\*\*\*401 | Z1–Z2 schedule ve chunk analizleri, doğruluk kontrolleri | Veri seti hazırlığı, TOI katalog eşleştirme ve aday inceleme kontrolleri |
 
 ## 9. Hazır kod ve yapay zekâ beyanı
 
-[Hazır koddan ya da yapay zekâ araçlarından alınan her parça burada belirtilmelidir: hangi dosya, hangi kısım, hangi araç. Kullanılmadıysa "Kullanılmamıştır." yazılmalıdır.]
+- **Hazır kod:** Ders kapsamında sağlanan `kod/bls_seri.c`, `ortak/bench.h` ve `kod/*.py` yardımcı araçları değiştirilmeden referans ve değerlendirme amacıyla kullanılmıştır.
+- **Yapay zekâ araçları:** `kod/bls_paralel.c` dosyasındaki OpenMP pragmalarının (`declare reduction`, iç içe `parallel for`) sözdizimi doğrulaması, Python `matplotlib` performans grafik betikleri (`sekil/*.py`) ve `RAPOR.md` tablo düzenlemelerinde üretken yapay zekâ asistanından (Gemini) yararlanılmış; tüm kod ve ölçüm çıktıları grup üyeleri tarafından derlenip doğrulanmıştır.

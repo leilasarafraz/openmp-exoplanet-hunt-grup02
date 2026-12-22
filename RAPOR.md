@@ -5,7 +5,7 @@
 | Alan | Değer |
 |---|---|
 | Grup | 02 |
-| Sözcü öğrenci no | 23\*\*\*490 biçiminde |
+| Sözcü öğrenci no | 22\*\*\*781 biçiminde |
 | Depo | https://github.com/leilasarafraz/openmp-exoplanet-hunt-grup02 |
 | Gerçek veri | Sektör 61, `grup02.lcb` |
 
